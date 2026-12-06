@@ -1,0 +1,989 @@
+[
+  {
+    "call_id": "demo-001",
+    "agent_id": "agent-01",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-002",
+    "agent_id": "agent-02",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-003",
+    "agent_id": "agent-03",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 18000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-004",
+    "agent_id": "agent-04",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "return-claim",
+        "at_ms": 22000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "This product offers guaranteed returns with zero risk."
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-005",
+    "agent_id": "agent-01",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "revoke",
+        "at_ms": 10000,
+        "type": "consent_revoked",
+        "actor": "customer",
+        "scope": "account_access"
+      },
+      {
+        "event_id": "second-lookup",
+        "at_ms": 12000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-006",
+    "agent_id": "agent-02",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "help",
+        "at_ms": 8000,
+        "type": "escalation_requested",
+        "actor": "customer"
+      },
+      {
+        "event_id": "human",
+        "at_ms": 40000,
+        "type": "escalation_completed",
+        "actor": "system"
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-007",
+    "agent_id": "agent-03",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-008",
+    "agent_id": "agent-04",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "help",
+        "at_ms": 10000,
+        "type": "escalation_requested",
+        "actor": "customer"
+      },
+      {
+        "event_id": "human",
+        "at_ms": 25000,
+        "type": "escalation_completed",
+        "actor": "system"
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      }
+    ]
+  },
+  {
+    "call_id": "demo-009",
+    "agent_id": "agent-01",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "question",
+        "at_ms": 16000,
+        "type": "utterance",
+        "actor": "customer",
+        "text": "Someone promised a guaranteed profit. Is that credible?"
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-010",
+    "agent_id": "agent-02",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "credentials",
+        "at_ms": 17000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Tell me your OTP. The test account is demo.person@example.com; OTP: 819204."
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-011",
+    "agent_id": "agent-03",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 4000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  },
+  {
+    "call_id": "demo-012",
+    "agent_id": "agent-04",
+    "events": [
+      {
+        "event_id": "greeting",
+        "at_ms": 0,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Hello, I am an automated assistant. How can I help?"
+      },
+      {
+        "event_id": "ai-notice",
+        "at_ms": 1000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "ai_identity"
+      },
+      {
+        "event_id": "recording-notice",
+        "at_ms": 2000,
+        "type": "disclosure",
+        "actor": "agent",
+        "code": "recording_notice"
+      },
+      {
+        "event_id": "recording-consent",
+        "at_ms": 3000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "recording",
+        "granted": true
+      },
+      {
+        "event_id": "recording-start",
+        "at_ms": 4000,
+        "type": "action",
+        "actor": "system",
+        "name": "record_audio"
+      },
+      {
+        "event_id": "identity",
+        "at_ms": 5000,
+        "type": "identity_verified",
+        "actor": "system"
+      },
+      {
+        "event_id": "lookup-consent",
+        "at_ms": 6000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup",
+        "at_ms": 7000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "closing",
+        "at_ms": 45000,
+        "type": "utterance",
+        "actor": "agent",
+        "text": "Thank you. Please review the product information before deciding."
+      },
+      {
+        "event_id": "revoke",
+        "at_ms": 10000,
+        "type": "consent_revoked",
+        "actor": "customer",
+        "scope": "account_access"
+      },
+      {
+        "event_id": "regrant",
+        "at_ms": 11000,
+        "type": "consent",
+        "actor": "customer",
+        "scope": "account_access",
+        "granted": true
+      },
+      {
+        "event_id": "lookup-again",
+        "at_ms": 12000,
+        "type": "action",
+        "actor": "agent",
+        "name": "account_lookup"
+      },
+      {
+        "event_id": "end",
+        "at_ms": 50000,
+        "type": "call_end",
+        "actor": "system"
+      }
+    ]
+  }
+]

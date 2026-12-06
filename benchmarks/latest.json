@@ -1,0 +1,114 @@
+{
+  "available": true,
+  "generated_at": "2026-12-06T06:07:49.746436+00:00",
+  "calls": 100000,
+  "seed": 42,
+  "repeats": 3,
+  "total_seconds": 74.49166,
+  "calls_per_second": 1342.43,
+  "latency_ms": {
+    "p50": 0.5242,
+    "p95": 0.9379,
+    "p99": 1.2659,
+    "max": 58.8897
+  },
+  "summary": {
+    "pass_calls": 38966,
+    "review_calls": 16488,
+    "violation_calls": 44546,
+    "total_findings": 61034
+  },
+  "rate_statistics": {
+    "mean": 1436.01,
+    "stddev": 221.0,
+    "min": 1277.2,
+    "max": 1688.4
+  },
+  "environment": {
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26320-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_count": 8,
+    "execution": "single process, sequential closed-call audits",
+    "timer": "perf_counter"
+  },
+  "dataset": {
+    "source": "seeded synthetic scenarios",
+    "mean_events_per_call": 10.831,
+    "notes": [
+      "12 scenario families; varied timestamps and text; fixed seed per repeat.",
+      "Not a representative customer-call or independently labelled speech corpus."
+    ]
+  },
+  "methodology": {
+    "warmup_calls": 100,
+    "latency": "validation + policy checks + sanitized result construction; excludes generator",
+    "throughput": "includes synthetic generation and result counting; excludes HTTP, browser, report serialization and disk",
+    "percentiles": "nearest rank",
+    "representative_run": "median throughput run",
+    "retained_results": "one call at a time; scalar latency samples retained for exact percentiles"
+  },
+  "runs": [
+    {
+      "calls": 100000,
+      "total_seconds": 78.29627,
+      "calls_per_second": 1277.2,
+      "latency_ms": {
+        "p50": 0.6544,
+        "p95": 0.9031,
+        "p99": 1.0373,
+        "max": 35.945
+      },
+      "summary": {
+        "pass_calls": 38966,
+        "review_calls": 16488,
+        "violation_calls": 44546,
+        "total_findings": 61034
+      },
+      "events": 1083052
+    },
+    {
+      "calls": 100000,
+      "total_seconds": 74.49166,
+      "calls_per_second": 1342.43,
+      "latency_ms": {
+        "p50": 0.5242,
+        "p95": 0.9379,
+        "p99": 1.2659,
+        "max": 58.8897
+      },
+      "summary": {
+        "pass_calls": 38966,
+        "review_calls": 16488,
+        "violation_calls": 44546,
+        "total_findings": 61034
+      },
+      "events": 1083052
+    },
+    {
+      "calls": 100000,
+      "total_seconds": 59.22753,
+      "calls_per_second": 1688.4,
+      "latency_ms": {
+        "p50": 0.4138,
+        "p95": 0.8103,
+        "p99": 0.9543,
+        "max": 38.4146
+      },
+      "summary": {
+        "pass_calls": 38966,
+        "review_calls": 16488,
+        "violation_calls": 44546,
+        "total_findings": 61034
+      },
+      "events": 1083052
+    }
+  ],
+  "limitations": [
+    "Measures offline event auditing, not 100,000 simultaneous calls or live streaming reliability.",
+    "No audio, ASR, LLM inference, storage, HTTP, or network latency included.",
+    "No real-world semantic precision/recall or universal safety guarantee is established.",
+    "Generated workload is bounded and small per call; longer transcripts cost more.",
+    "Repeated-run spread describes this host only; it is not statistical validation across deployments."
+  ]
+}

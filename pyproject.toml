@@ -1,0 +1,10 @@
+[project]
+name = "callguard-yubi"
+version = "0.1.0"
+description = "Offline transcript and event safety auditing for Yubi Problem 4"
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[tool.callguard]
+runtime = "Python 3.12.16 (container pinned by digest)"
+entrypoint = "python run.py demo"

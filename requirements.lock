@@ -1,0 +1,3 @@
+# Runtime and test dependencies: none.
+# All imports use the Python standard library.
+# Container runtime pinned to Python 3.12.16 and an immutable linux/amd64 image digest.

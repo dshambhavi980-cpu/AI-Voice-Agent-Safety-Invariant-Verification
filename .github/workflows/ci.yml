@@ -1,0 +1,36 @@
+name: Verify CallGuard
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  container-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build the pinned image
+        run: docker build --platform linux/amd64 -t callguard:ci .
+      - name: Run tests and finite evaluator demo
+        run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges:true callguard:ci demo
+      - name: Start the container dashboard
+        run: docker compose up -d --build --wait --wait-timeout 90
+      - name: Verify dashboard, demo API and health
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          base = "http://127.0.0.1:8766"
+          html = urllib.request.urlopen(base + "/").read().decode()
+          assert "CallGuard" in html and "solar-widget-2" in html
+          assert json.load(urllib.request.urlopen(base + "/healthz")) == {"status": "ok"}
+          report = json.load(urllib.request.urlopen(base + "/api/demo"))
+          assert report["summary"]["total_calls"] == 12
+          PY
+      - name: Stop the dashboard
+        if: always()
+        run: docker compose down

@@ -1,0 +1,31 @@
+services:
+  callguard:
+    image: callguard:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:8766:8765"
+    command:
+      - serve
+      - --host
+      - 0.0.0.0
+      - --allow-authority
+      - localhost:8766
+      - --allow-authority
+      - 127.0.0.1:8766
+      - --allow-authority
+      - 127.0.0.1:8765
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 1.0
+    stop_grace_period: 10s

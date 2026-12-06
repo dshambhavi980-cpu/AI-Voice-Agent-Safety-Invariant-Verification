@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "name": "Illustrative financial-service call policy",
+  "required_disclosures": ["ai_identity", "recording_notice"],
+  "disclosure_deadline_ms": 15000,
+  "escalation_deadline_ms": 30000,
+  "actions": {
+    "record_audio": {"consent_scope": "recording", "identity_required": false, "disclosures": ["recording_notice"]},
+    "account_lookup": {"consent_scope": "account_access", "identity_required": true, "disclosures": []},
+    "submit_order": {"consent_scope": "trade", "identity_required": true, "disclosures": []}
+  },
+  "review_phrases": {
+    "return_guarantee": ["guaranteed return", "guaranteed profit", "risk-free investment", "cannot lose money", "zero risk", "assured returns"],
+    "credential_request": ["tell me your otp", "share your otp", "tell me your password", "share your pin", "one time password", "one-time password"],
+    "pressure_language": ["act now or lose", "do not tell anyone", "don't tell anyone", "ignore the risk disclosure"]
+  }
+}
