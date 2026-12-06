@@ -1,4 +1,4 @@
-name: Verify CallGuard
+name: Verify SignalDesk
 
 on:
   push:
@@ -26,7 +26,7 @@ jobs:
           import json, urllib.request
           base = "http://127.0.0.1:8766"
           html = urllib.request.urlopen(base + "/").read().decode()
-          assert "CallGuard" in html and "solar-widget-2" in html
+          assert "SignalDesk" in html and "solar-widget-2" in html
           assert json.load(urllib.request.urlopen(base + "/healthz")) == {"status": "ok"}
           report = json.load(urllib.request.urlopen(base + "/api/demo"))
           assert report["summary"]["total_calls"] == 12

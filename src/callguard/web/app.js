@@ -8,10 +8,10 @@
     get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch (_) { /* Preferences remain usable without browser storage. */ } }
   };
-  let desktopSidebarOpen = storage.get("callguard.sidebar") !== "closed";
+  let desktopSidebarOpen = storage.get("callguard.analytics.sidebar") !== "closed";
   const labels = { pass: "No findings", review: "Needs review", violation: "Violation" };
   const views = {
-    audits: ["Dashboard", "Dashboard", "A clear view of every call, policy check, and finding."],
+    audits: ["Analytics", "Analytics", "Explore call activity, understand risk, and inspect the evidence."],
     policy: ["Policy configuration", "Policy configuration", "Inspect the active policy, its preconditions, and the boundaries of each check."],
     performance: ["Performance", "Performance", "Inspect measured throughput and latency from a reproducible synthetic workload."],
     settings: ["Settings", "Settings", "Manage your AI review connection and model."]
@@ -257,7 +257,7 @@
     try {
       const [report, source] = await Promise.all([request("/api/demo"), request("/api/demo/calls")]);
       installReport(report, source.calls);
-      feedback("Demo loaded · 12 fictional calls ready to inspect.");
+      // The dataset label already identifies the loaded demo. Keep the dashboard clear.
     }
     catch (error) { feedback(error.message, true); $("queue-loading").hidden = true; }
     finally { setBusy(false); }
@@ -289,7 +289,7 @@
     if (!state.report) return;
     const blob = new Blob([JSON.stringify(state.report, null, 2) + "\n"], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const link = node("a"); link.href = url; link.download = "callguard-audit-report.json";
+    const link = node("a"); link.href = url; link.download = "signaldesk-audit-report.json";
     document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     feedback("Audit report exported with redacted evidence and timelines.");
   }
@@ -362,7 +362,7 @@
     if (shell) shell.inert = mobileSidebar.matches && open;
     if (remember && !mobileSidebar.matches) {
       desktopSidebarOpen = open;
-      storage.set("callguard.sidebar", open ? "open" : "closed");
+      storage.set("callguard.analytics.sidebar", open ? "open" : "closed");
     }
     if (moveFocus) (open && mobileSidebar.matches ? $("sidebar-close") : $("sidebar-toggle"))?.focus();
   }
@@ -379,7 +379,7 @@
       toggle.setAttribute("aria-pressed", String(current === "dark"));
     }
     if ($("theme-toggle-label")) $("theme-toggle-label").textContent = next === "light" ? "Light mode" : "Dark mode";
-    if (remember) storage.set("callguard.theme", current);
+    if (remember) storage.set("callguard.analytics.theme", current);
   }
   const statusNames = { all: "All statuses", violation: "Violations", review: "Needs review", pass: "No findings" };
   function statusOptions() { return [...($("status-menu")?.querySelectorAll('[role="option"]') || [])]; }
@@ -453,6 +453,7 @@
   }
 
   window.callguard = {
+    getReport: () => state.report,
     getSelectedCall: () => state.report?.calls.find((call) => call.call_id === state.selected) || null,
     getReviewCall: () => state.rawCalls.get(state.selected) || null,
     showView,
@@ -473,9 +474,7 @@
   $("sidebar-backdrop")?.addEventListener("click", () => setSidebar(false, { moveFocus: true }));
   mobileSidebar.addEventListener("change", () => setSidebar(!mobileSidebar.matches && desktopSidebarOpen));
   $("theme-toggle")?.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true));
-  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-  applyTheme(storage.get("callguard.theme") || (systemTheme.matches ? "dark" : "light"));
-  systemTheme.addEventListener("change", () => { if (!storage.get("callguard.theme")) applyTheme(systemTheme.matches ? "dark" : "light"); });
+  applyTheme(storage.get("callguard.analytics.theme") || "light");
   setSidebar(!mobileSidebar.matches && desktopSidebarOpen);
   initializeStatusMenu();
   $("demo-button").addEventListener("click", loadDemo);
@@ -485,7 +484,7 @@
   $("search-input").addEventListener("input", () => { showView("audits"); renderQueue(); });
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-      event.preventDefault(); showView("audits"); setSidebar(true); $("search-input").focus();
+      event.preventDefault(); showView("audits"); if (mobileSidebar.matches) setSidebar(false); $("search-input").focus();
     } else if (event.key === "Escape") {
       if (!$("status-menu").hidden) { closeStatusMenu(true); return; }
       if (mobileSidebar.matches && sidebarIsOpen()) setSidebar(false, { moveFocus: true });
