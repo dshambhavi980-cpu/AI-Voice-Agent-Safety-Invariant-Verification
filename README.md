@@ -4,6 +4,10 @@
 
 An offline safety auditor for closed-call transcripts and trusted, timestamped call events. It checks consent, identity, disclosures and human escalation, then attaches inspectable evidence to each finding. The responsive dashboard supports light and dark themes, a closable sidebar, borderless cards, keyboard-accessible filters and an interactive outcome donut. An optional three-agent AI review adds independent assessments, peer discussion and a final evidence-linked conclusion.
 
+![SignalDesk dashboard showing call audit metrics, evidence activity, policy findings, and outcome breakdown](docs/images/signaldesk-dashboard.jpg)
+
+*SignalDesk dashboard with the bundled synthetic call dataset.*
+
 ## Run end-to-end with one command
 
 Prerequisite: Python 3.12 or 3.13. The rule auditor, demo and tests require no installation, API keys, network calls or third-party dependencies. Optional AI review connects to the provider and model you configure; a local provider can run without internet access.
