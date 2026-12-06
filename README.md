@@ -1,4 +1,4 @@
-# CallGuard
+# SignalDesk
 
 **Problem 4 - AI Voice Agent Safety & Invariant Verification**
 
@@ -117,14 +117,14 @@ Environment: Python 3.13.1, Windows 11, Intel64 Family 6 Model 140, 8 logical CP
 The Dockerfile pins Python 3.12.16 using an immutable linux/amd64 image manifest digest. The Python dependency set is empty (`requirements.lock`); the UI has no external assets or packages.
 
 ```powershell
-docker build --platform linux/amd64 -t callguard .
-docker run --rm callguard demo
+docker build --platform linux/amd64 -t signaldesk .
+docker run --rm signaldesk demo
 ```
 
 Single build-and-run command, when Docker is running:
 
 ```powershell
-docker build --platform linux/amd64 -t callguard . && docker run --rm callguard demo
+docker build --platform linux/amd64 -t signaldesk . && docker run --rm signaldesk demo
 ```
 
 The pinned image builds successfully with Docker Engine 29.9.3. The container runs as a nonroot user and starts the dashboard by default; pass `demo` as shown above for finite offline execution. All 108 tests pass on local Python 3.13.1 and container Python 3.12.16; the container suite took 11.799 seconds. A mapped read-only container served health, the 12-call demo, initially unconfigured Settings and dashboard scripts successfully. Browser verification exercised both reviewer rounds, the final conclusion and exported `ai_reviews` against a local test provider; this does not measure a real AI model. Cold image-download timing and AI provider inference are excluded from the saved benchmark. Use the Python command above for the loopback dashboard, or `docker compose up --build` for the mapped container dashboard at <http://127.0.0.1:8766>.

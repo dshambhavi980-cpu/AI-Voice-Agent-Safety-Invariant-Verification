@@ -36,7 +36,7 @@
     if (!response.ok) throw new Error(result.error || "The request could not be completed.");
     return result;
   }
-  function selected() { return window.callguard?.getSelectedCall(); }
+  function selected() { return window.signaldesk?.getSelectedCall(); }
   function closeProviderMenu(restoreFocus = false) {
     $("provider-menu").hidden = true;
     $("provider-trigger").setAttribute("aria-expanded", "false");
@@ -161,11 +161,11 @@
   }
   async function runReview() {
     if (!state.settings?.configured) {
-      window.callguard?.showView("settings");
+      window.signaldesk?.showView("settings");
       $("provider-trigger").focus();
       return;
     }
-    const source = window.callguard?.getReviewCall();
+    const source = window.signaldesk?.getReviewCall();
     const call = selected();
     if (!source || !call || state.controller) return;
     const identity = reviewIdentity(call);
@@ -180,7 +180,7 @@
       const result = await request("/api/review", { calls: [source] }, controller.signal);
       if (generation !== state.generation) return;
       state.reviews.set(identity, result);
-      window.callguard?.attachReview?.(result);
+      window.signaldesk?.attachReview?.(result);
       renderReview(result);
       message("review-progress", "Three-stage review complete.");
     } catch (error) {
@@ -219,7 +219,7 @@
     try {
       const settings = await request("/api/settings", body);
       state.reviews.clear();
-      window.callguard?.clearReviews?.();
+      window.signaldesk?.clearReviews?.();
       setSettings(settings);
       message("settings-status", settings.configured ? "AI connection saved for this session." : "Settings saved. Add credentials or use a local endpoint to enable review.");
     } catch (error) { message("settings-status", error.message, true); }
@@ -241,8 +241,8 @@
     $("toggle-key").setAttribute("aria-pressed", String(show));
     $("toggle-key").setAttribute("aria-label", show ? "Hide API key" : "Show API key");
   });
-  window.addEventListener("callguard:selection", () => { cancelReview(); updateSelection(); });
-  window.addEventListener("callguard:report", () => { cancelReview(); state.reviews.clear(); updateSelection(); });
+  window.addEventListener("signaldesk:selection", () => { cancelReview(); updateSelection(); });
+  window.addEventListener("signaldesk:report", () => { cancelReview(); state.reviews.clear(); updateSelection(); });
   initializeProviderMenu();
   loadSettings();
 })();

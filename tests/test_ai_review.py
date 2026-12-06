@@ -10,10 +10,10 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from callguard.ai_review import (AISettings, DEFAULT_MODEL, ReviewError,
+from signaldesk.ai_review import (AISettings, DEFAULT_MODEL, ReviewError,
                                  _provider, review_call)
-from callguard.models import ValidationError
-from callguard.server import create_server
+from signaldesk.models import ValidationError
+from signaldesk.server import create_server
 
 TEST_MODEL = "fast-model"
 CUSTOM = {"provider": "custom", "base_url": "https://models.example/v1", "model": TEST_MODEL}
@@ -176,7 +176,7 @@ class OrchestrationTests(unittest.TestCase):
         for index in range(20):
             call["events"].insert(2, {"event_id": f"speech-{index}", "at_ms": 300 + index,
                                      "type": "utterance", "actor": "customer", "text": "A " * 2000})
-        with patch("callguard.ai_review._provider") as paid:
+        with patch("signaldesk.ai_review._provider") as paid:
             with self.assertRaises(ReviewError) as caught:
                 review_call(call, "sk-key", TEST_MODEL, provider_config=CUSTOM)
         self.assertEqual(caught.exception.status, 413)
@@ -190,7 +190,7 @@ class OrchestrationTests(unittest.TestCase):
             return output()
 
         try:
-            with patch("callguard.ai_review.REVIEW_TIMEOUT", 0.05):
+            with patch("signaldesk.ai_review.REVIEW_TIMEOUT", 0.05):
                 started = time.monotonic()
                 with self.assertRaises(ReviewError) as caught:
                     review_call(source(), "sk-key", DEFAULT_MODEL, provider=stalled)
@@ -202,7 +202,7 @@ class OrchestrationTests(unittest.TestCase):
     def test_provider_errors_do_not_echo_credentials_or_upstream_bodies(self):
         error = HTTPError("https://api.openai.com/v1/chat/completions", 401,
                           "sk-private-key", {}, None)
-        with patch("callguard.ai_review.build_opener") as builder:
+        with patch("signaldesk.ai_review.build_opener") as builder:
             builder.return_value.open.side_effect = error
             with self.assertRaises(ReviewError) as caught:
                 _provider("sk-private-key", TEST_MODEL, "review", {}, 1, config=CUSTOM)
@@ -211,7 +211,7 @@ class OrchestrationTests(unittest.TestCase):
 
     def test_provider_transport_uses_fixed_host_strict_json_and_bounded_response(self):
         envelope = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(output())}}]}
-        with patch("callguard.ai_review.build_opener") as builder:
+        with patch("signaldesk.ai_review.build_opener") as builder:
             builder.return_value.open.return_value = io.BytesIO(json.dumps(envelope).encode())
             self.assertEqual(_provider("sk-private", "gpt-4.1-mini", "review", {"timeline": []}, 3, config=OPENAI), output())
             arguments = builder.return_value.open.call_args
@@ -230,7 +230,7 @@ class OrchestrationTests(unittest.TestCase):
                   json.dumps({"choices": [{"finish_reason": "length", "message": {"content": "{}"}}]}).encode(),
                   json.dumps({"choices": [{"finish_reason": "stop", "message": {"content": None, "refusal": "No"}}]}).encode()]
         for body in bodies:
-            with self.subTest(body=body[:80]), patch("callguard.ai_review.build_opener") as builder:
+            with self.subTest(body=body[:80]), patch("signaldesk.ai_review.build_opener") as builder:
                 builder.return_value.open.return_value = io.BytesIO(body)
                 with self.assertRaises(ReviewError):
                     _provider("sk-private", TEST_MODEL, "review", {}, 1, config=CUSTOM)
@@ -248,7 +248,7 @@ class OrchestrationTests(unittest.TestCase):
              "/chat/completions", "Authorization"),
         ]
         for config, envelope, suffix, header in cases:
-            with self.subTest(provider=config["provider"]), patch("callguard.ai_review.build_opener") as builder:
+            with self.subTest(provider=config["provider"]), patch("signaldesk.ai_review.build_opener") as builder:
                 builder.return_value.open.return_value = io.BytesIO(json.dumps(envelope).encode())
                 self.assertEqual(_provider("private-key", TEST_MODEL, "review", {}, 2, config=config), output())
                 request = builder.return_value.open.call_args.args[0]
@@ -267,7 +267,7 @@ class OrchestrationTests(unittest.TestCase):
     def test_keyless_local_transport_does_not_inject_empty_key_into_content(self):
         local = {"provider": "custom", "base_url": "http://127.0.0.1:11434/v1"}
         envelope = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(output())}}]}
-        with patch("callguard.ai_review.build_opener") as builder:
+        with patch("signaldesk.ai_review.build_opener") as builder:
             builder.return_value.open.return_value = io.BytesIO(json.dumps(envelope).encode())
             self.assertEqual(_provider("", "model:latest", "review", {}, 2, config=local), output())
             request = builder.return_value.open.call_args.args[0]
@@ -336,11 +336,11 @@ class AIHttpTests(unittest.TestCase):
 
     def test_http_review_uses_saved_credentials_and_releases_slot_on_error(self):
         self.server.ai_settings.update({**CUSTOM, "api_key": "sk-test"})
-        with patch("callguard.server.review_call", return_value={"call_id": "ai-test", "stages": []}) as review:
+        with patch("signaldesk.server.review_call", return_value={"call_id": "ai-test", "stages": []}) as review:
             self.assertEqual(self.request("POST", "/api/review", {"calls": [source()]})[0], 200)
             review.assert_called_once_with(source(), "sk-test", TEST_MODEL,
                                            provider_config={**CUSTOM, "api_key": "sk-test"})
-        with patch("callguard.server.review_call", side_effect=ReviewError("The AI review timed out.", 504)):
+        with patch("signaldesk.server.review_call", side_effect=ReviewError("The AI review timed out.", 504)):
             self.assertEqual(self.request("POST", "/api/review", {"calls": [source()]})[0], 504)
         self.assertTrue(self.server.ai_review_slots.acquire(blocking=False))
         self.server.ai_review_slots.release()

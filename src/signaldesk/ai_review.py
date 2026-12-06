@@ -285,7 +285,7 @@ def review_call(call, api_key, model, *, provider=None, provider_config=None):
         supplied = dict(context)
         if prior is not None:
             supplied["peer_reviews"] = prior
-        executor = ThreadPoolExecutor(max_workers=3, thread_name_prefix="callguard-review")
+        executor = ThreadPoolExecutor(max_workers=3, thread_name_prefix="signaldesk-review")
         try:
             futures = []
             for _, name, focus in AGENTS:
@@ -303,7 +303,7 @@ def review_call(call, api_key, model, *, provider=None, provider_config=None):
 
     independent = round_of_review("Stage 1: Independent review")
     discussion = round_of_review("Stage 2: Peer discussion", independent)
-    executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="callguard-conclusion")
+    executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="signaldesk-conclusion")
     try:
         final = executor.submit(ask, "Stage 3: Conclude from all three reviewers and their peer discussion. "
                                 "Resolve evidence-supported points, retain unresolved disagreements, "

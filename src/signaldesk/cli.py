@@ -35,7 +35,7 @@ def _show(report, directory):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="CallGuard: offline voice-agent transcript/event safety audits")
+    parser = argparse.ArgumentParser(description="SignalDesk: offline voice-agent transcript/event safety audits")
     sub = parser.add_subparsers(dest="command")
     demo = sub.add_parser("demo", help="Run tests and audit bundled examples end-to-end")
     demo.add_argument("--output", type=Path, default=ROOT / "output")
@@ -79,7 +79,7 @@ def main(argv=None):
             print(f"Saved: {args.output.resolve()}")
         return 0
     except (ValidationError, OSError, ValueError) as exc:
-        print(f"CallGuard: {exc}", file=sys.stderr)
+        print(f"SignalDesk: {exc}", file=sys.stderr)
         return 2
 
 

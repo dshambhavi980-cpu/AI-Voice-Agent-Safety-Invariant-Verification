@@ -25,7 +25,7 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
 
 
 class AuditHandler(BaseHTTPRequestHandler):
-    server_version = "CallGuard/0.1"
+    server_version = "SignalDesk/0.1"
 
     def setup(self):
         super().setup()
@@ -199,10 +199,10 @@ def create_server(port=8765, host="127.0.0.1", allowed_authorities=None):
 
 def serve(port=8765, host="127.0.0.1", allowed_authorities=None):
     with create_server(port, host, allowed_authorities) as server:
-        print(f"CallGuard is listening on {host}:{server.server_port}", flush=True)
+        print(f"SignalDesk is listening on {host}:{server.server_port}", flush=True)
         print("Allowed browser addresses: " + ", ".join(f"http://{a}" for a in sorted(server.allowed_authorities)), flush=True)
         print("Local demo only; press Ctrl+C to stop. Uploads are not saved.", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
-            print("\nCallGuard stopped.")
+            print("\nSignalDesk stopped.")

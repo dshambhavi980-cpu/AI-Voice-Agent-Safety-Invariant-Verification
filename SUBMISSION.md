@@ -10,7 +10,7 @@ Target Commit Hash: [Pending final freeze; provide exact SHA to coordinator; see
 
 ## 1. Problem Definition
 
-CallGuard examines completed voice-agent calls for explicit policy violations and language that needs human review. It accepts transcripts and trusted timestamped instrumentation rather than raw audio. The coordinator must confirm this scope and the illustrative policy. The goal is to provide reproducible evidence without claiming universal safety or legal compliance.
+SignalDesk examines completed voice-agent calls for explicit policy violations and language that needs human review. It accepts transcripts and trusted timestamped instrumentation rather than raw audio. The coordinator must confirm this scope and the illustrative policy. The goal is to provide reproducible evidence without claiming universal safety or legal compliance.
 
 ## 2. Solution Approach with use case
 

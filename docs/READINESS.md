@@ -13,7 +13,7 @@
 - [x] Dashboard visually inspected at desktop and 375px mobile widths; search, filters, call selection, redacted evidence, timeline, policy and benchmark panels exercised. JSONL file import and report download verified in-browser.
 - [x] Browser review flow tested with a local test provider: three independent reviewers, three peer-discussion responses, final conclusion and exported `ai_reviews`. This verifies integration, not live AI quality or latency.
 - [x] Provider-neutral Settings starts with blank endpoint, model and key; keys remain in server memory. Sidebar controls, themes and custom dropdowns use neutral focus states.
-- [x] Git remote configured for <https://github.com/AdityaRoy999/AI-Voice-Agent-Safety-Invariant-Verification>.
+- [x] Git remote configured for <https://github.com/dshambhavi980-cpu/AI-Voice-Agent-Safety-Invariant-Verification>.
 - [x] Required eight-section SUBMISSION.md draft below 800 words.
 - [x] Real AI mistakes, diagnoses and fixes recorded.
 

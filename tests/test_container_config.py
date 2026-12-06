@@ -6,8 +6,8 @@ import json
 import threading
 import unittest
 
-from callguard.models import ValidationError
-from callguard.server import create_server
+from signaldesk.models import ValidationError
+from signaldesk.server import create_server
 
 
 @contextmanager

@@ -1,6 +1,6 @@
 services:
-  callguard:
-    image: callguard:local
+  signaldesk:
+    image: signaldesk:local
     build:
       context: .
       dockerfile: Dockerfile

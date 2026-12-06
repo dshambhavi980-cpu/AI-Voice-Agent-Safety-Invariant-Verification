@@ -8,7 +8,7 @@
     get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch (_) { /* Preferences remain usable without browser storage. */ } }
   };
-  let desktopSidebarOpen = storage.get("callguard.analytics.sidebar") !== "closed";
+  let desktopSidebarOpen = storage.get("signaldesk.analytics.sidebar") !== "closed";
   const labels = { pass: "No findings", review: "Needs review", violation: "Violation" };
   const views = {
     audits: ["Analytics", "Analytics", "Explore call activity, understand risk, and inspect the evidence."],
@@ -64,7 +64,7 @@
     $("breadcrumb-current").textContent = crumb;
     $("page-title").textContent = title;
     $("page-description").textContent = description;
-    window.dispatchEvent(new CustomEvent("callguard:view", { detail: { view } }));
+    window.dispatchEvent(new CustomEvent("signaldesk:view", { detail: { view } }));
   }
   function installReport(report, rawCalls = []) {
     if (!report || !Array.isArray(report.calls) || !report.summary || !report.policy) throw new Error("The audit report format is invalid.");
@@ -87,7 +87,7 @@
     renderOverview(report);
     renderQueue();
     renderDetail();
-    window.dispatchEvent(new CustomEvent("callguard:report", { detail: { report } }));
+    window.dispatchEvent(new CustomEvent("signaldesk:report", { detail: { report } }));
   }
   const ruleLabels = {
     CONSENT_REQUIRED: ["Consent required", "CONSENT"],
@@ -206,7 +206,7 @@
   }
   function renderDetail() {
     const call = state.report?.calls.find((item) => item.call_id === state.selected);
-    window.dispatchEvent(new CustomEvent("callguard:selection", { detail: { call: call || null } }));
+    window.dispatchEvent(new CustomEvent("signaldesk:selection", { detail: { call: call || null } }));
     $("detail-empty").hidden = !!call;
     $("detail-content").hidden = !call;
     document.querySelector(".detail-panel").setAttribute("aria-labelledby", call ? "detail-call-id" : "detail-heading");
@@ -362,7 +362,7 @@
     if (shell) shell.inert = mobileSidebar.matches && open;
     if (remember && !mobileSidebar.matches) {
       desktopSidebarOpen = open;
-      storage.set("callguard.analytics.sidebar", open ? "open" : "closed");
+      storage.set("signaldesk.analytics.sidebar", open ? "open" : "closed");
     }
     if (moveFocus) (open && mobileSidebar.matches ? $("sidebar-close") : $("sidebar-toggle"))?.focus();
   }
@@ -379,7 +379,7 @@
       toggle.setAttribute("aria-pressed", String(current === "dark"));
     }
     if ($("theme-toggle-label")) $("theme-toggle-label").textContent = next === "light" ? "Light mode" : "Dark mode";
-    if (remember) storage.set("callguard.analytics.theme", current);
+    if (remember) storage.set("signaldesk.analytics.theme", current);
   }
   const statusNames = { all: "All statuses", violation: "Violations", review: "Needs review", pass: "No findings" };
   function statusOptions() { return [...($("status-menu")?.querySelectorAll('[role="option"]') || [])]; }
@@ -452,7 +452,7 @@
     setStatusFilter("all", false);
   }
 
-  window.callguard = {
+  window.signaldesk = {
     getReport: () => state.report,
     getSelectedCall: () => state.report?.calls.find((call) => call.call_id === state.selected) || null,
     getReviewCall: () => state.rawCalls.get(state.selected) || null,
@@ -474,7 +474,7 @@
   $("sidebar-backdrop")?.addEventListener("click", () => setSidebar(false, { moveFocus: true }));
   mobileSidebar.addEventListener("change", () => setSidebar(!mobileSidebar.matches && desktopSidebarOpen));
   $("theme-toggle")?.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true));
-  applyTheme(storage.get("callguard.analytics.theme") || "light");
+  applyTheme(storage.get("signaldesk.analytics.theme") || "light");
   setSidebar(!mobileSidebar.matches && desktopSidebarOpen);
   initializeStatusMenu();
   $("demo-button").addEventListener("click", loadDemo);

@@ -64,9 +64,9 @@ def html_report(report):
             f'<tbody>{timeline}</tbody></table></div></details>'
         )
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>CallGuard audit report</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SignalDesk audit report</title>
 <style>body{{font:16px/1.6 system-ui,sans-serif;color:#182c35;background:#f5f7f7;margin:0}}main{{max-width:1100px;margin:auto;padding:40px 24px}}h1{{font-size:36px;margin:12px 0}}.eyebrow{{color:#006c67;font-weight:700;letter-spacing:.1em}}.metrics{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:28px 0}}.metric,details,.notice{{background:white;border:1px solid #d8e2e3;border-radius:12px;padding:20px}}.metric b{{display:block;font-size:32px}}.metric span,small{{color:#4b636f}}details{{margin:14px 0}}summary{{cursor:pointer;min-height:32px}}.pill{{font-size:12px;font-weight:700;border:1px solid #b7c9cd;padding:4px 9px;border-radius:20px}}blockquote{{border-left:3px solid #c4d5d9;padding-left:16px;margin-left:0;overflow-wrap:anywhere}}li{{padding:12px 0}}.table-wrap{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;text-align:left}}td,th{{padding:10px;border-bottom:1px solid #d8e2e3;vertical-align:top}}code{{white-space:pre-wrap;overflow-wrap:anywhere}}:focus-visible{{outline:3px solid #007c78;outline-offset:4px}}@media print{{details{{break-inside:avoid}}}}</style></head>
-<body><main><span class="eyebrow">CALLGUARD / SAFETY AUDIT</span><h1>Evidence you can inspect.</h1>
+<body><main><span class="eyebrow">SIGNALDESK / SAFETY AUDIT</span><h1>Evidence you can inspect.</h1>
 <p>{e(report["dataset"])} · Policy {e(report["policy"]["version"])} · {e(report["generated_at"])}</p>
 <div class="metrics">{cards}</div><div class="notice"><b>Coverage:</b> closed-call transcripts and structured events only. Language matches request human review. Event checks depend on authentic upstream events. Redaction is best effort; use synthetic data. No audio analysis, legal compliance determination, or universal safety guarantee.</div>
 <h2>Call findings</h2>{''.join(calls)}</main></body></html>'''

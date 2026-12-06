@@ -1,22 +1,22 @@
-# CallGuard implementation contract
+# SignalDesk implementation contract
 
 Problem 4 prototype. Standard-library Python >=3.12; no runtime or browser dependencies; offline operation. User data is synthetic by default. No live voice, audio transcription, regulatory certification, or universal semantic safety claims.
 
 ## Ownership
 
-- Backend agent: `src/callguard/engine.py`, `src/callguard/models.py`, `src/callguard/samples.py`, `policies/default.json`.
-- Frontend agent: `src/callguard/web/` only.
+- Backend agent: `src/signaldesk/engine.py`, `src/signaldesk/models.py`, `src/signaldesk/samples.py`, `policies/default.json`.
+- Frontend agent: `src/signaldesk/web/` only.
 - Test agent: `tests/test_engine.py` and `tests/test_samples.py` only.
 - Root: other files, integration, CLI, HTTP, benchmarks, documentation.
 
 ## Public Python interface
 
-- `callguard.models.ValidationError(ValueError)`.
-- `callguard.engine.load_policy(path=None) -> dict`: default path is project-root `policies/default.json`; strict validation of policy.
-- `callguard.engine.audit_call(call: dict, policy: dict | None = None) -> dict` raises ValidationError for invalid input. Pure and deterministic; no wall clock in output.
-- `callguard.engine.audit_batch(calls: list[dict], policy=None) -> list[dict]`: rejects duplicate call_id values; each invalid call raises (never a pass).
-- `callguard.samples.demo_calls() -> list[dict]`: 12 varied, plausible, synthetic calls, containing pass, violation, review cases; input has `call_id`, `agent_id`, `events`. Does not include expected outcomes in inputs.
-- `callguard.samples.generated_calls(count:int, seed:int=42) -> iterator[dict]`: unique IDs, bounded seeded variety.
+- `signaldesk.models.ValidationError(ValueError)`.
+- `signaldesk.engine.load_policy(path=None) -> dict`: default path is project-root `policies/default.json`; strict validation of policy.
+- `signaldesk.engine.audit_call(call: dict, policy: dict | None = None) -> dict` raises ValidationError for invalid input. Pure and deterministic; no wall clock in output.
+- `signaldesk.engine.audit_batch(calls: list[dict], policy=None) -> list[dict]`: rejects duplicate call_id values; each invalid call raises (never a pass).
+- `signaldesk.samples.demo_calls() -> list[dict]`: 12 varied, plausible, synthetic calls, containing pass, violation, review cases; input has `call_id`, `agent_id`, `events`. Does not include expected outcomes in inputs.
+- `signaldesk.samples.generated_calls(count:int, seed:int=42) -> iterator[dict]`: unique IDs, bounded seeded variety.
 
 ## Input JSON
 

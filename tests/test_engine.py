@@ -6,8 +6,8 @@ import json
 import random
 import unittest
 
-from callguard.engine import audit_batch, audit_call, load_policy
-from callguard.models import ValidationError
+from signaldesk.engine import audit_batch, audit_call, load_policy
+from signaldesk.models import ValidationError
 
 
 def event(event_id, at_ms, kind, actor, **fields):

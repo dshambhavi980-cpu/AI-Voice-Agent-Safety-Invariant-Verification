@@ -15,9 +15,9 @@ jobs:
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Build the pinned image
-        run: docker build --platform linux/amd64 -t callguard:ci .
+        run: docker build --platform linux/amd64 -t signaldesk:ci .
       - name: Run tests and finite evaluator demo
-        run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges:true callguard:ci demo
+        run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges:true signaldesk:ci demo
       - name: Start the container dashboard
         run: docker compose up -d --build --wait --wait-timeout 90
       - name: Verify dashboard, demo API and health

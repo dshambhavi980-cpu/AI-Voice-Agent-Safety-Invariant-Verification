@@ -3,8 +3,8 @@
 from copy import deepcopy
 import unittest
 
-from callguard.engine import audit_batch, audit_call
-from callguard.samples import demo_calls, generated_calls
+from signaldesk.engine import audit_batch, audit_call
+from signaldesk.samples import demo_calls, generated_calls
 
 
 class SampleContractTests(unittest.TestCase):

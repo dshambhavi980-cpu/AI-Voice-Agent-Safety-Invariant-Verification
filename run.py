@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from callguard.cli import main  # noqa: E402
+from signaldesk.cli import main  # noqa: E402
 
 if __name__ == "__main__":
     raise SystemExit(main())

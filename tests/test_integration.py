@@ -11,12 +11,12 @@ import tempfile
 import threading
 import unittest
 
-from callguard.cli import main
-from callguard.engine import audit_call
-from callguard.io import MAX_INPUT_BYTES, decode_json, parse_calls, read_calls
-from callguard.models import ValidationError
-from callguard.reporting import build_report, html_report, write_report
-from callguard.server import WEB, create_server
+from signaldesk.cli import main
+from signaldesk.engine import audit_call
+from signaldesk.io import MAX_INPUT_BYTES, decode_json, parse_calls, read_calls
+from signaldesk.models import ValidationError
+from signaldesk.reporting import build_report, html_report, write_report
+from signaldesk.server import WEB, create_server
 
 
 def call(call_id="integration-call"):
@@ -157,7 +157,7 @@ class HttpIntegrationTests(unittest.TestCase):
         self.assertNotIn(b"fonts.googleapis", html)
 
     def test_unknown_and_traversal_paths_never_serve_project_files(self):
-        for path in ("/missing", "/../CONTRACT.md", "/%2e%2e/CONTRACT.md", "/src/callguard/server.py", "/policies/default.json", "/api/demo/../policy"):
+        for path in ("/missing", "/../CONTRACT.md", "/%2e%2e/CONTRACT.md", "/src/signaldesk/server.py", "/policies/default.json", "/api/demo/../policy"):
             with self.subTest(path=path):
                 status, _, body = self.request("GET", path)
                 self.assertEqual(status, 404)

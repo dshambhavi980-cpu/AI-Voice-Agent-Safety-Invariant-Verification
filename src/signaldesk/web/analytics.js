@@ -196,7 +196,7 @@
     if ($("activity-range")) $("activity-range").textContent = count ? `Elapsed call time · ${elapsed(state.step)} intervals · Counts aggregated across calls` : "Elapsed call time";
     renderSignals(report); renderLegend(); renderChart();
   }
-  window.addEventListener("callguard:report", (event) => {
+  window.addEventListener("signaldesk:report", (event) => {
     try { install(event.detail?.report); }
     catch (_) {
       state.buckets = []; renderChart();
@@ -211,5 +211,5 @@
     });
     observer.observe(chartContainer);
   }
-  install(window.callguard?.getReport?.());
+  install(window.signaldesk?.getReport?.());
 })();
