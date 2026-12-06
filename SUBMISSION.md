@@ -6,7 +6,7 @@ Institution & Roll Identifier: VIT Bhopal University , 23BAI10405
 
 GitHub Repository Link: https://github.com/dshambhavi980-cpu/AI-Voice-Agent-Safety-Invariant-Verification
 
-Target Commit Hash: [Pending final freeze; provide exact SHA to coordinator; see docs/READINESS.md]
+Target Commit Hash: b8cb8c8e13ea4018a3f2e488eee2c9fab7eda375
 
 ## 1. Problem Definition
 
